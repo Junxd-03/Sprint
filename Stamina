@@ -9,7 +9,7 @@ local RunService = game:GetService("RunService")
 -- PLAYER + SPEED CONFIG (GIỮ NGUYÊN)
 --==================================================
 local player = Players.LocalPlayer
-local speedBoostValue = 5.3
+local speedBoostValue = 5
 local normalSpeed = 15
 
 --==================================================
