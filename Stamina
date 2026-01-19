@@ -9,7 +9,7 @@ local RunService = game:GetService("RunService")
 -- PLAYER + SPEED CONFIG (GIỮ NGUYÊN)
 --==================================================
 local player = Players.LocalPlayer
-local speedBoostValue = 5
+local speedBoostValue = 6
 local normalSpeed = 15
 
 --==================================================
@@ -27,7 +27,7 @@ local sprintActive = false
 local humanoid
 
 --==================================================
--- STAMINA BAR UI (HÌNH CHỮ NHẬT + ĐÚNG VỊ TRÍ ẢNH)
+-- STAMINA BAR UI
 --==================================================
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "StaminaGui"
@@ -37,9 +37,17 @@ screenGui.Enabled = true
 local barBackground = Instance.new("Frame")
 barBackground.Parent = screenGui
 barBackground.Size = UDim2.new(0, 380, 0, 12)
-barBackground.Position = UDim2.new(0.80, -190, 0.965, 0) -- ✅ QUA PHẢI THÊM NỮA
+barBackground.Position = UDim2.new(0.80, -190, 0.965, 0)
 barBackground.BackgroundTransparency = 1
 barBackground.BorderSizePixel = 0
+
+-- VIỀN KIỂU DOORS
+local stroke = Instance.new("UIStroke")
+stroke.Parent = barBackground
+stroke.Color = Color3.fromRGB(0, 0, 0)
+stroke.Thickness = 2
+stroke.Transparency = 0.65
+stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 
 local barFill = Instance.new("Frame")
 barFill.Parent = barBackground
@@ -112,7 +120,7 @@ CAS:SetPosition("Sprint", UDim2.new(0.15, 0, 0.45, 0))
 
 local sprintButton = CAS:GetButton("Sprint")
 if sprintButton then
-	sprintButton.Size = UDim2.new(0.3, 0, 0.3, 0)
+	sprintButton.Size = UDim2.new(0.25, 0, 0.25, 0) -- 🔹 nhỏ hơn 1 xíu
 	sprintButton.BackgroundTransparency = 1
 	sprintButton.BorderSizePixel = 0
 end
